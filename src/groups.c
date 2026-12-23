@@ -205,7 +205,8 @@ static struct group* groups_get_group(struct groups *groups,
 		const struct in6_addr *addr, bool *created)
 {
 	struct group *group = avl_find_element(&groups->groups, addr, group, node);
-	if (!group && created && (group = calloc(1, sizeof(*group)))) {
+    if (!group && created && groups->groups.count < groups->group_limit &&
+			(group = calloc(1, sizeof(*group)))) {
 		group->addr = *addr;
 		group->node.key = &group->addr;
 		avl_insert(&groups->groups, &group->node);
